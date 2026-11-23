@@ -59,6 +59,8 @@ void AEscapeRoomOlazoCharacter::SetupPlayerInputComponent(UInputComponent* Playe
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AEscapeRoomOlazoCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AEscapeRoomOlazoCharacter::LookInput);
+
+		EnhancedInputComponent->BindAction(Interact, ETriggerEvent::Triggered, this, &AEscapeRoomOlazoCharacter::DoInteract);
 	}
 	else
 	{
@@ -117,4 +119,10 @@ void AEscapeRoomOlazoCharacter::DoJumpEnd()
 {
 	// pass StopJumping to the character
 	StopJumping();
+}
+
+void AEscapeRoomOlazoCharacter::DoInteract()
+{
+	UE_LOG(LogTemp, Display, TEXT("U inIrect!!!!"));
+	GEngine->AddOnScreenDebugMessage(1, 5, FColor::Red, TEXT("U Interact!!!!"));
 }

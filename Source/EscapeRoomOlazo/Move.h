@@ -24,6 +24,13 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	void SetShouldMove(bool moveValue);
+	bool GetShouldMOve() const;
+
+private:
+	UPROPERTY(EditAnywhere)
+	bool ShouldMove = false;
+
 	UPROPERTY(EditAnywhere)
 	FVector moveOffSet;
 
