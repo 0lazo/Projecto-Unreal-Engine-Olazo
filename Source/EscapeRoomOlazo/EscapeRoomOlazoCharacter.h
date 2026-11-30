@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Lock.h"
+#include "CollectableObject.h"
 #include "Logging/LogMacros.h"
 #include "EscapeRoomOlazoCharacter.generated.h"
 
@@ -97,5 +99,7 @@ public:
 	/** Returns first person camera component **/
 	UCameraComponent* GetFirstPersonCameraComponent() const { return FirstPersonCameraComponent; }
 
+	UPROPERTY(VisibleAnywhere)
+	TArray<FString> Inventory;
 };
 

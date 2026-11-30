@@ -123,6 +123,48 @@ void AEscapeRoomOlazoCharacter::DoJumpEnd()
 
 void AEscapeRoomOlazoCharacter::DoInteract()
 {
-	UE_LOG(LogTemp, Display, TEXT("U inIrect!!!!"));
-	GEngine->AddOnScreenDebugMessage(1, 5, FColor::Red, TEXT("U Interact!!!!"));
+	FVector start = FirstPersonCameraComponent->GetComponentLocation();
+	FVector end = start + (FirstPersonCameraComponent->GetForwardVector() * 300);
+
+	DrawDebugLine(GetWorld(), start, end, FColor::Red, false, 5);
+
+	FCollisionShape interactSphere = FCollisionShape::MakeSphere(25);
+	DrawDebugSphere(GetWorld(), end, 25, 10, FColor::Blue, false, 5);
+
+	FHitResult hit;
+	bool hashit = GetWorld()->SweepSingleByChannel(hit, start, end, FQuat::Identity, ECC_GameTraceChannel2, interactSphere);
+
+	if (hashit)
+	{
+		AActor* hitActor = hit.GetActor();
+		if (hitActor->ActorHasTag("CollectiableItem"))
+		{
+			ACollectableObject* currentItem = Cast<ACollectableObject>(hitActor);
+			if (currentItem)
+			{
+				Inventory.Add(currentItem->itemName);
+				currentItem->Destroy();
+			}
+		}
+		else if (hitActor->ActorHasTag("Lock"))
+		{
+			ALock* lockItem = Cast<ALock>(hitActor);
+			if (lockItem)
+			{
+				if (!lockItem->GetIsKeyPlaced())
+				{
+					int32 itemRemove = Inventory.RemoveSingle(lockItem->keyItemName);
+					if (itemRemove)
+					{
+						lockItem->SetIsKeyPlaced(true);
+					}
+				}
+				else
+				{
+					Inventory.Add(lockItem->keyItemName);
+					lockItem->SetIsKeyPlaced(false);
+				}
+			}
+		}
+	}
 }
