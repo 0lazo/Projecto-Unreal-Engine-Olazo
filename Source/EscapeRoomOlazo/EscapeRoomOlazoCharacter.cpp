@@ -137,7 +137,7 @@ void AEscapeRoomOlazoCharacter::DoInteract()
 	if (hashit)
 	{
 		AActor* hitActor = hit.GetActor();
-		if (hitActor->ActorHasTag("CollectiableItem"))
+		if (hitActor->ActorHasTag("CollectableItem"))
 		{
 			ACollectableObject* currentItem = Cast<ACollectableObject>(hitActor);
 			if (currentItem)
